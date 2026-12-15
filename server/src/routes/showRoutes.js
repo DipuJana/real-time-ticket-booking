@@ -26,8 +26,11 @@ router.get(
   (req, res) => showController.getShowsByEventId(req, res)
 );
 
+import { authenticate } from "../modules/auth/middleware/auth.middleware.js";
+
 router.post(
   "/shows",
+  authenticate,
   requireAdmin,
   validateCreateShow,
   (req, res) => showController.createShow(req, res)
@@ -41,6 +44,7 @@ router.get(
 
 router.put(
   "/shows/:id",
+  authenticate,
   requireAdmin,
   validateShowId,
   validateUpdateShow,
@@ -49,6 +53,7 @@ router.put(
 
 router.delete(
   "/shows/:id",
+  authenticate,
   requireAdmin,
   validateShowId,
   (req, res) => showController.cancelShow(req, res)

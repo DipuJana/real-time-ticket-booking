@@ -36,7 +36,8 @@ EventSchema.index({
   hostname: 'text'
 },
 {
-        default_language: 'none'
+        default_language: 'none',
+        language_override: 'dummyLanguageField'
     }
 );
 

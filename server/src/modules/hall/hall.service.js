@@ -36,7 +36,7 @@ export class HallService {
         capacity,
       });
     } catch (error) {
-      if (error?.code === 11000) {
+      if (error?.code === 11000 || error?.cause?.code === 11000) {
         throw new HallError("A hall with this name already exists at this venue", 409);
       }
       throw error;

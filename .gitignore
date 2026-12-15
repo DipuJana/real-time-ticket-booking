@@ -24,3 +24,10 @@ Thumbs.db
 
 # Coverage
 coverage/
+
+
+
+postman/
+FULL-TEST-REPORT.md
+test-api.mjs
+drop-index.js

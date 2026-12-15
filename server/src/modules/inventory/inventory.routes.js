@@ -20,14 +20,18 @@ router.get(
   getShowSeats
 );
 
+import { authenticate } from "../auth/middleware/auth.middleware.js";
+
 router.post(
   "/inventory/hold",
+  authenticate,
   validateHoldRequest,
   holdSeats
 );
 
 router.post(
   "/inventory/release",
+  authenticate,
   validateReleaseRequest,
   releaseSeats
 );

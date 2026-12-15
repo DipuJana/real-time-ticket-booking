@@ -20,8 +20,11 @@ const hallService = new HallService({
 });
 const hallController = new HallController(hallService);
 
+import { authenticate } from "../auth/middleware/auth.middleware.js";
+
 router.post(
   "/venues/:venueId/halls",
+  authenticate,
   requireAdmin,
   validateVenueId,
   validateCreateHall,
@@ -30,6 +33,7 @@ router.post(
 
 router.put(
   "/halls/:id",
+  authenticate,
   requireAdmin,
   validateHallId,
   validateUpdateHall,
